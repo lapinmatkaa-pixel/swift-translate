@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SwiftTranslate erişilebilirlik servisi yapılandırması.
+
+  Google Play uyumu için ilkeler:
+   * Yalnızca beyaz listedeki paketler dinlenir; sistem geneli gözlem yapılmaz.
+   * `canRetrieveWindowContent="true"` yalnızca giriş alanını okumak/yazmak için gereklidir.
+   * Jest, ekran görüntüsü, ekran içeriği toplama (OCR) ve tıklama izinleri istenmez.
+   * `isAccessibilityTool` varsayılan (false) bırakılır: uygulama bir erişilebilirlik aracı
+     değil, çeviri yardımcısıdır. Bu nedenle Play Konsolu'nda AccessibilityService API
+     beyanı doldurulmalı ve gizlilik politikası yayınlanmalıdır.
+   * Kullanıcı servisi yalnızca Sistem Ayarları > Erişilebilirlik üzerinden açabilir.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeViewFocused|typeViewClicked|typeViewTextSelectionChanged|typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds"
+    android:canPerformGestures="false"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/accessibility_service_description"
+    android:notificationTimeout="100"
+    android:packageNames="com.whatsapp,com.whatsapp.w4b,com.instagram.android,org.telegram.messenger,org.telegram.plus,com.facebook.orca,com.discord"
+    android:settingsActivity="com.swifttranslate.MainActivity"
+    android:summary="@string/accessibility_service_summary" />

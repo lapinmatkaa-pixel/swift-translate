@@ -1,0 +1,17 @@
+# Node / Cloudflare Workers
+node_modules/
+cloud-orchestrator/dist/
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+*.apk
+*.aab
+
+# İşletim sistemi / editör
+.DS_Store
+Thumbs.db

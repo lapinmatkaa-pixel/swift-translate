@@ -1,0 +1,15 @@
+{
+  // SwiftTranslate Cloud Orchestrator
+  // Gizli değerler (TRANSLATION_API_KEY) burada DEĞİL, `wrangler secret put` ile tutulur.
+  "name": "swift-translate-orchestrator",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-01",
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "*",
+    "RATE_LIMIT_PER_MINUTE": "60",
+    "UPSTREAM_TIMEOUT_MS": "20000"
+  }
+}

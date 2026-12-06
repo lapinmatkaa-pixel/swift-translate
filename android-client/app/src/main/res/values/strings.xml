@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SwiftTranslate</string>
+
+    <string name="accessibility_service_label">SwiftTranslate çeviri yardımcısı</string>
+
+    <string name="accessibility_service_summary">Yazdığınız metni buluta göndermeden önce hassas bilgileri maskeler.</string>
+
+    <string name="accessibility_service_description">
+        SwiftTranslate yalnızca sizin açıkça tetiklediğiniz çeviri işlemi sırasında, seçili uygulamadaki
+        (WhatsApp, Instagram, Telegram, Messenger, Discord) etkin giriş alanını ve görünür son 3 mesajı okur.
+        Giriş alanındaki ve her mesajdaki API anahtarı, IBAN, kredi kartı, URL, e-posta, @mention ve tek
+        kullanımlık kodlar cihazınızda ayrı ayrı maskelenir; buluta asla düz metin gönderilmez. Şifre, PIN
+        ve OTP alanları hiçbir koşulda okunmaz. Veriler sunucuda saklanmaz. Servisi istediğiniz zaman
+        Sistem Ayarları üzerinden kapatabilirsiniz.
+    </string>
+
+    <string name="info_text">
+        1. Aşağıdaki durum kartlarından erişilebilirlik servisini ve ekran üstünde gösterme iznini açın.\n
+        2. Sunucu adresini ve hedef dil çiftini seçip kaydedin.\n
+        3. Desteklenen bir uygulamada mesaj alanına dokunun.\n
+        4. Yüzen baloncuğa dokunup hedef dili seçin (veya bu ekrandaki \"Çevir\" düğmesini kullanın).\n
+        Metin, hassas bilgiler maskelendikten sonra çevrilir ve aynı alana yazılır.
+    </string>
+
+    <!-- Öne çıkan açık rıza (Prominent Disclosure) -->
+    <string name="disclosure_title">Verileriniz nasıl işleniyor?</string>
+    <string name="disclosure_body">
+        SwiftTranslate, sizin başlattığınız çeviri sırasında yalnızca şunları okur:\n\n
+        • Desteklenen uygulamalarda (WhatsApp, Instagram, Telegram, Messenger, Discord) etkin giriş alanındaki metin.\n
+        • Aynı pencerede görünen son 3 mesaj (yalnızca zamir ve hitap tutarlılığı için bağlam).\n\n
+        Bu metinler cihazınızda taranır. API anahtarı, IBAN, kredi kartı, URL, e-posta, @mention ve tek kullanımlık kodlar cihazda maskelenir; sunucuya yalnızca maskelenmiş metin gider. Şifre, PIN ve OTP alanları hiçbir koşulda okunmaz. Metinler sunucuda saklanmaz, log\'a yazılmaz. Çeviri sonucu aynı alana yazılır ve sırlar cihazda geri konur.\n\n
+        Erişilebilirlik servisini Sistem Ayarları > Erişilebilirlik üzerinden, ekran üstünde gösterme iznini ise uygulama ayarlarından istediğiniz zaman kapatabilirsiniz. Onay vermezseniz uygulama çalışmaz.
+    </string>
+    <string name="disclosure_accept">Kabul ediyorum</string>
+    <string name="disclosure_decline">Kabul etmiyorum</string>
+
+    <!-- Bölüm başlıkları -->
+    <string name="section_status">Durum</string>
+    <string name="section_settings">Ayarlar</string>
+    <string name="section_translate">Çeviri</string>
+
+    <!-- Durum kartları -->
+    <string name="status_accessibility_on">Erişilebilirlik servisi: AÇIK</string>
+    <string name="status_accessibility_off">Erişilebilirlik servisi: KAPALI</string>
+    <string name="status_overlay_on">Ekran üstünde gösterme izni: VERİLDİ</string>
+    <string name="status_overlay_off">Ekran üstünde gösterme izni: VERİLMEDİ</string>
+    <string name="status_bubble_on">Çeviri baloncuğu: AÇIK</string>
+    <string name="status_bubble_off">Çeviri baloncuğu: KAPALI</string>
+
+    <string name="btn_enable_service">Erişilebilirlik ayarlarını aç</string>
+    <string name="btn_grant_overlay">Ekran üstünde gösterme iznini ver</string>
+    <string name="btn_start_bubble">Baloncuğu başlat</string>
+    <string name="btn_stop_bubble">Baloncuğu kapat</string>
+    <string name="overlay_required">Önce ekran üstünde gösterme iznini vermeniz gerekir.</string>
+
+    <!-- Ayarlar -->
+    <string name="endpoint_hint">wss://sunucu-adresi/ws</string>
+    <string name="btn_save_settings">Ayarları kaydet</string>
+    <string name="settings_saved">Ayarlar kaydedildi.</string>
+    <string name="settings_invalid_endpoint">Adres wss:// ile başlamalı (yerel geliştirme için ws://10.0.2.2 kabul edilir).</string>
+
+    <!-- Baloncuk -->
+    <string name="bubble_short_label">Ç</string>
+    <string name="bubble_content_description">SwiftTranslate çeviri baloncuğu</string>
+    <string name="bubble_title">Hedef dil seçin</string>
+    <string name="bubble_undo">Son çeviriyi geri al</string>
+    <string name="bubble_close">Kapat</string>
+    <string name="bubble_accessibility_missing">Önce erişilebilirlik servisini açın.</string>
+    <string name="bubble_permission_missing">Ekran üstünde gösterme izni verilmeden baloncuk açılamaz.</string>
+    <string name="bubble_channel_name">Çeviri baloncuğu</string>
+    <string name="bubble_notification_title">SwiftTranslate baloncuğu açık</string>
+    <string name="bubble_notification_text">Çevirmek için baloncuğa dokunun.</string>
+
+    <!-- Komutlar -->
+    <string name="btn_translate">Etkin alanı çevir</string>
+    <string name="btn_undo">Son çeviriyi geri al</string>
+    <string name="command_sent">Komut gönderildi.</string>
+</resources>

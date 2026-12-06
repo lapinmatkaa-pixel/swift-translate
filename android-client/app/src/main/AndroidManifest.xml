@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Yalnızca bulut orkestratörüne WebSocket bağlantısı için. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Yüzen baloncuk (kullanıcı onayıyla, yalnızca kendi overlay penceremiz için). -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Baloncuğun arka planda öldürülmemesi için öne çıkan servis; bildirim düşük öncelikli. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Erişilebilirlik servisi yalnızca sistem tarafından bağlanabilir:
+          android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" zorunludur.
+          Yapılandırma, Google Play politikalarına uygun olarak res/xml altındadır.
+        -->
+        <service
+            android:name=".service.SwiftTranslateAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!--
+          Yüzen baloncuk: yalnızca uygulama içinden başlatılır, dışa açık değildir.
+          `specialUse` türü Android 14+ için gereklidir; Play Konsolu'nda bildirilmelidir.
+        -->
+        <service
+            android:name=".service.FloatingBubbleService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Kullanıcı tarafından başlatılan, ekran üstü çeviri baloncuğu" />
+        </service>
+
+    </application>
+
+</manifest>
