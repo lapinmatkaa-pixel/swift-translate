@@ -6,6 +6,9 @@ cloud-orchestrator/dist/
 .gradle/
 build/
 local.properties
+keystore.properties
+*.jks
+*.keystore
 *.iml
 .idea/
 captures/
