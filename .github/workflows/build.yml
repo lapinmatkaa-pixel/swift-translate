@@ -60,6 +60,9 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # 'tools' paketi Google tarafından kaldırıldığı için varsayılan liste kullanılamıyor.
+          packages: 'platform-tools'
 
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses > /dev/null || true
