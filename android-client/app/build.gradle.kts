@@ -11,17 +11,8 @@ android {
         applicationId = "com.swifttranslate"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
-
-        // Üretimde wss:// olmalı. Değer gradle -PswiftTranslateEndpoint=... ile override edilir.
-        val endpoint = (project.findProperty("swiftTranslateEndpoint") as String?)
-            ?: "wss://swift-translate.example.workers.dev/ws"
-        buildConfigField("String", "SWIFT_TRANSLATE_ENDPOINT", "\"$endpoint\"")
-    }
-
-    buildFeatures {
-        buildConfig = true
+        versionCode = 2
+        versionName = "2.0.0"
     }
 
     buildTypes {
@@ -46,7 +37,10 @@ android {
 
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+
+    // Tamamen cihaz üzerinde çalışan çeviri motoru ve dil algılama.
+    implementation("com.google.mlkit:translate:17.0.3")
+    implementation("com.google.mlkit:language-id:17.0.5")
 
     testImplementation("junit:junit:4.13.2")
 }

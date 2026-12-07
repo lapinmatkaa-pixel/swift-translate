@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Yalnızca bulut orkestratörüne WebSocket bağlantısı için. -->
+    <!-- Yalnızca çevrimdışı dil paketlerinin bir kez indirilmesi için. Metin cihazdan çıkmaz. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Yüzen baloncuk (kullanıcı onayıyla, yalnızca kendi overlay penceremiz için). -->

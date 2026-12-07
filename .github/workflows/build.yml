@@ -81,13 +81,11 @@ jobs:
       - name: Unit tests (PrivacyRedactor)
         run: >-
           ./gradlew testDebugUnitTest
-          -PswiftTranslateEndpoint=wss://example.invalid/ws
           --stacktrace
 
       - name: Assemble debug APK
         run: >-
           ./gradlew assembleDebug
-          -PswiftTranslateEndpoint=wss://example.invalid/ws
           --stacktrace
 
       - name: Upload debug APK
